@@ -35,7 +35,7 @@ export const RECIPE_POOLS = {
     { name: '微风波浪音节', type: 'breezeCut' },
     { name: 'IPA 内旋浮空', type: 'curlFloat' },
     { name: '发丝微距花体', type: 'starlightHair' },
-    { name: '格鲁吉亚轻弧', type: 'elvenFlow' },
+    { name: '游丝首字 × 小大写', type: 'scriptCapsFloat' },
     { name: '泰老丝绸回环', type: 'thaiSilk' },
   ],
   gothic: [
@@ -172,8 +172,14 @@ export const WORD_STRATEGIES = {
       return { baseChar: ch, glyph: mapChar(ch, MAPS.flowingLoopScript) };
     }),
 
-  elvenFlow: ({ chars }) =>
-    chars.map((ch) => ({ baseChar: ch, glyph: mapChar(ch.toLowerCase(), MAPS.georgian) })),
+  scriptCapsFloat: ({ chars, opts, salt }) =>
+    chars.map((ch, idx) => {
+      if (idx === 0) return { baseChar: ch, glyph: mapChar(ch.toUpperCase(), MAPS.flowingLoopScript) };
+      if (opts.dip && salt % 2 === 1 && idx === chars.length - 1 && TRUE_SUPERSCRIPTS[ch.toLowerCase()]) {
+        return { baseChar: ch, glyph: TRUE_SUPERSCRIPTS[ch.toLowerCase()] };
+      }
+      return { baseChar: ch, glyph: mapChar(ch, MAPS.smallCaps) };
+    }),
 
   thaiSilk: ({ chars }) =>
     chars.map((ch) => ({ baseChar: ch, glyph: mapChar(ch.toLowerCase(), MAPS.thaiLao) })),

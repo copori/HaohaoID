@@ -117,7 +117,15 @@ export const PRESETS = [
   { id: 'str_yi_totem', cat: 'street', name: '东方彝文远古图腾', block: 'Yi Syllables (1U)', transform: (t, o) => runPresetTransform(t, MAPS.yiTotem, o) },
   { id: 'str_tifinagh', cat: 'street', name: '撒哈拉柏柏尔提非纳', block: 'Tifinagh (1U)', transform: (t, o) => runPresetTransform(t, MAPS.tifinagh, o) },
   { id: 'str_ethiopic', cat: 'street', name: '埃塞俄比亚吉兹碑文', block: 'Ethiopic (1U)', transform: (t, o) => runPresetTransform(t, MAPS.ethiopic, o) },
-  { id: 'str_georgian_elven', cat: 'street', name: '格鲁吉亚藤蔓轻弧', block: 'Georgian (1U)', transform: (t, o) => runPresetTransform(t.toLowerCase(), MAPS.georgian, o) },
+  {
+    id: 'agl_script_caps', cat: 'agile', name: '游丝首字 × 小型大写', block: 'Script + Small Caps',
+    transform: (t, o) =>
+      transformWords(t, o, (chars) =>
+        chars.map((ch, i) =>
+          i === 0 ? mapChar(ch.toUpperCase(), MAPS.flowingLoopScript) : mapChar(ch, MAPS.smallCaps)
+        ).join('')
+      ),
+  },
   { id: 'str_armenian_arch', cat: 'street', name: '亚美尼亚古典拱弧', block: 'Armenian (1U)', transform: (t, o) => runPresetTransform(t, MAPS.armenian, o) },
   { id: 'str_thai_flow', cat: 'street', name: '东南亚泰老丝绸回环', block: 'Thai/Lao (1U)', transform: (t, o) => runPresetTransform(t, MAPS.thaiLao, o) },
   { id: 'str_ipa_geek', cat: 'street', name: 'IPA 国际音标内旋钩', block: 'IPA Phonetic (1U)', transform: (t, o) => runPresetTransform(t, MAPS.ipaPhonetic, o) },

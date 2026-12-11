@@ -292,7 +292,6 @@ const REPLACEMENT_TAB_BUILDERS = [
       { glyph: mapChar(U, MAPS.runic), label: '北欧卢恩刻' },
       { glyph: mapChar(U, MAPS.greek), label: '希腊碑铭体' },
       { glyph: mapChar(U, MAPS.cyrillic), label: '西里尔重工' },
-      { glyph: mapChar(L, MAPS.georgian), label: '格鲁吉亚弧' },
       { glyph: mapChar(U, MAPS.yiTotem), label: '彝文几何图腾' },
       { glyph: mapChar(U, MAPS.tifinagh), label: '柏柏尔提非纳' },
     ],
@@ -335,7 +334,7 @@ export function rollSingleSlotGlyph(baseChar, currentGlyph, mode) {
 
   const preferred =
     mode === 'float'
-      ? [...tabs[0].items.slice(0, 7), ...tabs[2].items.slice(5, 8)]
+      ? [...tabs[0].items.slice(0, 8), ...tabs[3].items.slice(0, 2)]
       : mode === 'gothic'
         ? [...tabs[0].items.slice(6), ...tabs[3].items.slice(2)]
         : [...tabs[1].items.slice(0, 6), ...tabs[2].items.slice(0, 5)];
