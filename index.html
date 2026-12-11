@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>豪豪ID — 花体字形与游戏昵称工坊</title>
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <!-- Minimal Sticky Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#forge-section" class="brand">
+        <span class="brand-mark" aria-hidden="true">H</span>
+        <span>豪豪ID</span>
+        <span class="brand-sub">字形工坊</span>
+      </a>
+
+      <nav class="top-nav" aria-label="页面导航">
+        <a href="#forge-section">灵感抽卡</a>
+        <a href="#sequencer-section">单字精修</a>
+        <a href="#catalog-section">58 语系字库</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="open-favs-btn" type="button" class="btn btn-ghost btn-sm" aria-label="打开收藏夹">
+          <span>☆ 收藏</span>
+          <span id="fav-count-badge" class="mono">0</span>
+        </button>
+
+        <div class="theme-toggle" role="group" aria-label="外观主题">
+          <button type="button" data-set-theme="light" class="theme-btn" aria-pressed="true">浅色</button>
+          <button type="button" data-set-theme="dark" class="theme-btn" aria-pressed="false">暗夜</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <!-- SECTION 1: UNIFIED INPUT & 8-CARD LIVE SPECIMEN DECK -->
+    <section id="forge-section" class="studio-section" aria-labelledby="hero-heading">
+      <div class="surface-card hero-panel">
+        <div class="hero-top">
+          <h1 id="hero-heading" class="hero-title">输入英文原词，或直接粘贴成品花体精修</h1>
+          <span class="hero-subtitle">实时测算游戏改名长度，一键压缩双码元花体</span>
+        </div>
+
+        <div class="input-bay">
+          <input
+            id="source-input"
+            type="text"
+            value="haohaoid"
+            maxlength="64"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="输入英文原词或粘贴花体成品"
+            placeholder="输入英文如 haohaoid，或粘贴 Ꮯ𝑜𝓁𝑜𝓇̇𝓼̶ ˚  自动拆键..."
+            class="hero-input glyph"
+          />
+          <button id="clear-input-btn" type="button" class="btn btn-ghost btn-sm" aria-label="清空输入">清空</button>
+        </div>
+
+        <div class="preset-row">
+          <span class="preset-label">试试示例：</span>
+          <button type="button" data-sample="haohaoid" class="chip mono">haohaoid</button>
+          <button type="button" data-sample="Colors" class="chip mono">Colors</button>
+          <button type="button" data-sample="Odd, Device" class="chip mono">Odd, Device</button>
+          <button type="button" data-sample="Ꮯ𝑜𝓁𝑜𝓇̇𝓼̶ ˚ " class="chip chip-accent glyph">Ꮯ𝑜𝓁𝑜𝓇̇𝓼̶ ˚  逆向拆键</button>
+        </div>
+
+        <div id="reverse-decode-banner" class="decode-banner hidden" role="status">
+          <span>已识别原词 <strong id="reverse-decoded-word" class="mono"></strong>，并 1:1 保留原字形载入下方精修台</span>
+          <button id="reapply-plain-btn" type="button" class="btn btn-secondary btn-sm">改用纯原词生成</button>
+        </div>
+
+        <div class="controls-bar">
+          <div class="segmented" role="group" aria-label="抽卡美学流派">
+            <button type="button" data-rmode="cold" class="seg-btn" aria-pressed="false">克制高冷</button>
+            <button type="button" data-rmode="float" class="seg-btn" aria-pressed="true">灵动浮空</button>
+            <button type="button" data-rmode="gothic" class="seg-btn" aria-pressed="false">暗黑哥特</button>
+          </div>
+
+          <div class="recipe-pills" role="group" aria-label="风格配方开关">
+            <label class="recipe-pill" data-checked="true" title="首字使用北欧斜线字形 Ø / Ȼ / Ħ">
+              <input type="checkbox" id="tog-sharp" checked class="sr-only" />
+              <span class="pill-dot" aria-hidden="true"></span>
+              <span>北欧首字</span>
+            </label>
+            <label class="recipe-pill" data-checked="true" title="1–2 个字母使用上下角标制造呼吸气口">
+              <input type="checkbox" id="tog-dip" checked class="sr-only" />
+              <span class="pill-dot" aria-hidden="true"></span>
+              <span>角标气口</span>
+            </label>
+            <label class="recipe-pill" data-checked="true" title="允许插入气泡 ˚、软音符 ¸ 与叠甲符">
+              <input type="checkbox" id="tog-cedilla" checked class="sr-only" />
+              <span class="pill-dot" aria-hidden="true"></span>
+              <span>气泡修饰</span>
+            </label>
+            <label class="recipe-pill" data-checked="true" title="追加隐形窄空格 U+2005 避免重名">
+              <input type="checkbox" id="tog-u2005" checked class="sr-only" />
+              <span class="pill-dot" aria-hidden="true"></span>
+              <span>防重窄格</span>
+            </label>
+            <button id="toggle-all-recipe-btn" type="button" class="btn btn-ghost btn-sm">全关</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="deck-header">
+        <div class="deck-meta">
+          <h2 class="section-title">八连抽灵感标本</h2>
+          <span id="gacha-batch-meta" class="section-desc mono">灵动浮空 · #01</span>
+        </div>
+        <button id="reroll-batch-btn" type="button" class="btn btn-secondary">
+          <svg id="gacha-dice-icon" class="dice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="3" />
+            <circle cx="8.5" cy="8.5" r="1.2" fill="currentColor" />
+            <circle cx="15.5" cy="15.5" r="1.2" fill="currentColor" />
+            <circle cx="12" cy="12" r="1.2" fill="currentColor" />
+          </svg>
+          <span>换一批</span>
+        </button>
+      </div>
+
+      <div id="gacha-cards-grid" class="deck-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- SECTION 2: PRECISION SINGLE-CHARACTER SEQUENCER -->
+    <section id="sequencer-section" class="studio-section" aria-labelledby="seq-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="seq-heading" class="section-title">单字锁字精修台</h2>
+          <p class="section-desc">点击任意单字替换异体字形，锁定满意的字母后再局部重摇</p>
+        </div>
+      </div>
+
+      <div class="surface-card sequencer-card">
+        <!-- Hero Specimen Plate + Clean Platform Limit Strip -->
+        <div class="plate-stage">
+          <div class="plate-top">
+            <span id="surgery-source-badge" class="plate-source"></span>
+            <div class="plate-actions">
+              <button id="undo-surgery-btn" type="button" class="btn btn-ghost btn-sm" disabled>撤销</button>
+              <button id="fav-plate-btn" type="button" class="btn btn-secondary btn-sm">☆ 收藏</button>
+              <button id="copy-surgery-btn" type="button" class="btn btn-primary btn-sm">复制成品 ID</button>
+            </div>
+          </div>
+
+          <div id="surgery-live-preview" class="plate-preview glyph" aria-live="polite"></div>
+
+          <div class="limit-strip">
+            <div class="limit-left">
+              <select id="limit-preset-select" class="platform-select" aria-label="选择游戏改名限长标准">
+                <option value="12">王者荣耀 (12 长度)</option>
+                <option value="14" selected>和平精英 / 原神 (14 长度)</option>
+                <option value="16">英雄联盟 / Steam (16 长度)</option>
+                <option value="8">严苛短昵称 (8 长度)</option>
+                <option value="24">社交主页 (24 长度)</option>
+              </select>
+
+              <div class="progress-wrap">
+                <div class="progress-labels">
+                  <span id="limit-status-text" class="limit-status" data-over="false"></span>
+                  <span id="limit-fraction-text" class="mono"></span>
+                </div>
+                <div class="progress-track">
+                  <div id="limit-progress-bar" class="progress-fill" data-over="false"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="limit-right">
+              <button
+                id="compress-bmp-btn"
+                type="button"
+                class="btn btn-soft-accent btn-sm"
+                title="将占 2 长度的数学花体替换为仅占 1 长度的 BMP 灵动异体"
+              >
+                ⚡ 一键省位压缩 (2U→1U)
+              </button>
+              <button id="toggle-xray-btn" type="button" class="btn btn-ghost btn-sm" aria-expanded="false">
+                码位详情 ▾
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clean Character Keycaps Rail -->
+        <div id="surgery-slots-row" class="slots-rail" role="list" aria-label="单字编辑序列"></div>
+
+        <!-- Active Slot Replacement Drawer -->
+        <div id="parts-drawer" class="parts-drawer hidden" aria-label="单字替换面板">
+          <div class="drawer-head">
+            <div>
+              <span id="drawer-title" class="drawer-title"></span>
+              <span id="drawer-subtitle" class="drawer-subtitle mono"></span>
+            </div>
+            <div class="drawer-actions">
+              <button id="roll-active-slot-btn" type="button" class="btn btn-secondary btn-sm">随机换一个</button>
+              <button id="revert-active-slot-btn" type="button" class="btn btn-secondary btn-sm hidden"></button>
+              <button id="delete-slot-btn" type="button" class="btn btn-danger-ghost btn-sm">删除</button>
+              <button id="close-drawer-btn" type="button" class="btn btn-ghost btn-sm">收起</button>
+            </div>
+          </div>
+          <div id="drawer-cat-tabs" class="drawer-tabs" role="tablist"></div>
+          <div id="drawer-items-grid" class="drawer-grid"></div>
+        </div>
+
+        <!-- Compact Utility Toolbar -->
+        <div class="sequencer-toolbar">
+          <div class="toolbar-group">
+            <span class="preset-label">插入符号：</span>
+            <button id="insert-bubble-btn" type="button" class="chip">+ ˚ 气泡</button>
+            <button id="insert-cedilla-btn" type="button" class="chip">+ ¸ 软音符</button>
+            <button id="insert-ellipsis-btn" type="button" class="chip">+ … 省略</button>
+            <button id="insert-u2005-btn" type="button" class="chip">+ 防重窄格</button>
+          </div>
+          <div class="toolbar-group">
+            <button id="reroll-unlocked-btn" type="button" class="btn btn-secondary btn-sm">重摇未锁字</button>
+            <button id="unlock-all-btn" type="button" class="btn btn-ghost btn-sm">全解锁</button>
+            <button id="purge-modifiers-btn" type="button" class="btn btn-ghost btn-sm">剥离修饰</button>
+            <button id="reset-raw-word-btn" type="button" class="btn btn-ghost btn-sm">还原原词</button>
+          </div>
+        </div>
+
+        <!-- Collapsible Power-User Codepoint X-Ray (Collapsed by Default!) -->
+        <div id="xray-panel" class="xray-panel hidden">
+          <div id="xray-summary" class="xray-summary mono"></div>
+          <div id="xray-chips" class="xray-chips mono"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 58 GLOBAL UNICODE SCRIPT CATALOG -->
+    <section id="catalog-section" class="studio-section" aria-labelledby="catalog-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="catalog-heading" class="section-title">全球跨语系字库总表</h2>
+          <p class="section-desc">收录 58 套风格，悬停长度徽章可查看精确码位与字节占用</p>
+        </div>
+      </div>
+
+      <div class="catalog-bar">
+        <div id="preset-tabs" class="drawer-tabs" role="tablist" aria-label="语系分类"></div>
+        <div class="search-box">
+          <input
+            id="preset-search"
+            type="search"
+            placeholder="搜索语系，如 切罗基、卢恩、1U..."
+            aria-label="搜索语系"
+            class="search-input"
+          />
+          <span id="preset-count-badge" class="search-count mono">58</span>
+        </div>
+      </div>
+
+      <div id="presets-grid" class="catalog-grid"></div>
+    </section>
+  </main>
+
+  <!-- Favorites Slide-Over Drawer -->
+  <div id="fav-backdrop" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="fav-drawer-title">
+    <aside class="fav-drawer">
+      <div class="fav-drawer-head">
+        <h2 id="fav-drawer-title">收藏的 ID</h2>
+        <button id="close-favs-btn" type="button" class="btn btn-ghost btn-sm">关闭</button>
+      </div>
+      <div id="fav-list" class="fav-list"></div>
+    </aside>
+  </div>
+
+  <!-- Refined Toast -->
+  <div id="toast" class="toast" data-visible="false" role="status" aria-live="polite">
+    <div id="toast-title" class="toast-title"></div>
+    <div id="toast-value" class="toast-value glyph"></div>
+    <div id="toast-note" class="toast-note mono hidden"></div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

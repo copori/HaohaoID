@@ -1,0 +1,88 @@
+/* ==========================================================================
+   HaohaoID Design System Tokens
+   Two cohesive studio themes: Light (Warm Atelier Paper) & Dark (Obsidian)
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  --bg-page: #f5f4ef;
+  --bg-surface: #ffffff;
+  --bg-subtle: #eeece5;
+  --bg-hover: #f3f1eb;
+  --bg-header: rgba(245, 244, 239, 0.86);
+
+  --ink-primary: #171715;
+  --ink-secondary: #56554e;
+  --ink-muted: #8a8880;
+
+  --border: rgba(23, 23, 21, 0.09);
+  --border-strong: rgba(23, 23, 21, 0.22);
+
+  --accent: #d9480f;
+  --accent-hover: #c03d0a;
+  --accent-soft: rgba(217, 72, 15, 0.09);
+  --accent-fg: #ffffff;
+
+  --ok: #157a4c;
+  --ok-soft: rgba(21, 122, 76, 0.1);
+
+  --danger: #c92a2a;
+  --danger-soft: rgba(201, 42, 42, 0.09);
+
+  --cta-bg: #171715;
+  --cta-fg: #fafaf7;
+
+  --shadow-xs: 0 1px 2px rgba(23, 23, 21, 0.04);
+  --shadow-sm: 0 2px 8px rgba(23, 23, 21, 0.05), 0 1px 2px rgba(23, 23, 21, 0.04);
+  --shadow-md: 0 12px 32px rgba(23, 23, 21, 0.1), 0 2px 6px rgba(23, 23, 21, 0.05);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, Menlo, Consolas, monospace;
+  --font-glyph: 'Cambria Math', 'Apple Symbols', 'Segoe UI Symbol', 'Noto Sans Math', 'Noto Sans Symbols 2',
+    'Noto Sans Cherokee', 'Noto Sans Canadian Aboriginal', 'Noto Sans Runic', 'Noto Sans Yi',
+    'Noto Sans Ethiopic', 'Noto Sans Armenian', 'Noto Sans Georgian', 'Noto Sans Tifinagh',
+    'Noto Sans Coptic', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg-page: #0c0d10;
+  --bg-surface: #14161b;
+  --bg-subtle: #1b1e25;
+  --bg-hover: #21252e;
+  --bg-header: rgba(12, 13, 16, 0.84);
+
+  --ink-primary: #f3f3ef;
+  --ink-secondary: #a2a7b3;
+  --ink-muted: #6c7280;
+
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.2);
+
+  --accent: #ff6b35;
+  --accent-hover: #ff7e4f;
+  --accent-soft: rgba(255, 107, 53, 0.14);
+  --accent-fg: #0c0d10;
+
+  --ok: #34d399;
+  --ok-soft: rgba(52, 211, 153, 0.13);
+
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+
+  --cta-bg: #f3f3ef;
+  --cta-fg: #0c0d10;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.5);
+
+  color-scheme: dark;
+}
